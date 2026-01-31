@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my Valentine? 💘</title>
+  <style>
+    :root{
+      --bg1:#ffe6f2;
+      --bg2:#fff7fb;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff4d88;
+      --accent2:#ff8fb3;
+      --shadow: 0 20px 60px rgba(0,0,0,.12);
+      --yes-scale: 1;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 20%, var(--bg2), var(--bg1));
+      overflow:hidden;
+    }
+
+    /* Soft floating gradient blobs */
+    .blob{
+      position:absolute;
+      width:520px; height:520px;
+      border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+      filter: blur(30px);
+      opacity:.45;
+      animation: blob 12s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .blob.b1{background: #ffd1e3; top:-220px; left:-200px;}
+    .blob.b2{background: #ffe7a8; bottom:-240px; right:-220px; animation-delay:-6s;}
+    @keyframes blob{
+      0%,100%{ transform: translate(0,0) rotate(0deg) scale(1); }
+      50%{ transform: translate(40px,30px) rotate(12deg) scale(1.06); }
+    }
+
+    /* Floating hearts layer */
+    .hearts{
+      position:absolute; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      opacity:.65;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.12));
+    }
+    @keyframes floatUp{
+      from { transform: translateY(110vh) translateX(0) rotate(0deg); }
+      to   { transform: translateY(-15vh) translateX(40px) rotate(20deg); }
+    }
+
+    .card{
+      width:min(560px, 92vw);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.55);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px 22px 22px;
+      position:relative;
+    }
+
+    .title{
+      font-size: clamp(26px, 4.5vw, 34px);
+      margin: 0 0 6px;
+      letter-spacing:.2px;
+      text-align:center;
+    }
+    .subtitle{
+      margin:0 0 18px;
+      opacity:.85;
+      line-height:1.35;
+      text-align:center;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,77,136,.12);
+      border: 1px solid rgba(255,77,136,.18);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .row{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      margin-top: 10px;
+      position:relative;
+    }
+
+    button{
+      border:0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 18px;
+      cursor:pointer;
+      font-weight: 800;
+      letter-spacing:.2px;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* YES grows + pulses */
+    .yes{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 16px 30px rgba(255,77,136,.35);
+      min-width: 170px;
+      transform: scale(var(--yes-scale));
+    }
+    .yes:hover{ filter: brightness(1.03); }
+    .yes:active{ transform: scale(calc(var(--yes-scale) * 0.98)); }
+
+    .yes.pulse{
+      animation: pulse 1.1s infinite;
+    }
+    @keyframes pulse{
+      0%   { transform: scale(var(--yes-scale)); }
+      50%  { transform: scale(calc(var(--yes-scale) + 0.05)); }
+      100% { transform: scale(var(--yes-scale)); }
+    }
+
+    /* NO stays put */
+    .no{
+      background: rgba(255,255,255,.75);
+      color:#333;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 12px 22px rgba(0,0,0,.10);
+      min-width: 170px;
+      opacity: 0.88;
+    }
+    .no:hover{ filter: brightness(1.02); }
+    .no:active{ transform: scale(0.94); }
+
+    .message{
+      margin-top: 14px;
+      min-height: 56px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.06);
+      line-height:1.35;
+      font-size: 16px;
+    }
+
+    /* Typewriter caret */
+    .typing{
+      border-right: 2px solid rgba(0,0,0,.35);
+      animation: caret .9s steps(1) infinite;
+    }
+    @keyframes caret { 50%{ border-color: transparent; } }
+
+    .tiny{
+      margin-top: 10px;
+      font-size: 13px;
+      opacity:.72;
+      text-align:center;
+    }
+
+    /* YES screen overlay */
+    .overlay{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      background: radial-gradient(900px 600px at 50% 30%, #ffffffcc, #ffe6f2ee);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      padding: 22px;
+    }
+    .overlay.show{ display:grid; }
+
+    .final{
+      width:min(620px, 92vw);
+      background:#fff;
+      border-radius: 30px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.18);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .final h2{ margin: 0 0 6px; font-size: clamp(28px, 5vw, 40px); }
+    .final p{ margin: 0; opacity:.85; font-size: 16px; line-height:1.35; }
+
+    .sparkle{
+      position:absolute; inset:-40px;
+      background: conic-gradient(from 180deg, rgba(255,77,136,.0), rgba(255,77,136,.18), rgba(255,143,179,.0));
+      animation: spin 3.5s linear infinite;
+      filter: blur(4px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    /* Confetti canvas */
+    canvas{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+
+    @media (max-width: 520px){
+      .row{ gap: 10px; }
+      .yes,.no{ min-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card" id="card">
+    <div class="pill">💌 Dear Charis</div>
+    <h1 class="title">Will you be my Valentine? 💘</h1>
+    <p class="subtitle">Choose wisely… my heart is already all-in 🥺</p>
+
+    <div class="row" id="buttonRow">
+      <button class="yes" id="yesBtn">YES 💖</button>
+      <button class="no" id="noBtn">NO 😭</button>
+    </div>
+
+    <div class="message" id="msgBox">
+      <span id="msgText">Click a button… I’m nervous 😳</span>
+    </div>
+
+    <div class="tiny">Tip: each NO makes YES stronger 😈</div>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="final">
+      <div class="sparkle"></div>
+      <h2>YAYYYY!!! 🎉💖</h2>
+      <p>You just made me the happiest person ever.<br/>Happy Valentine’s Day, my love 💐</p>
+      <p style="margin-top:14px; font-weight:800;">Now come here 😘</p>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // ====== HEARTS ANIMATION ======
+    const heartsLayer = document.getElementById("hearts");
+    const heartEmojis = ["💖","💗","💘","💞","💕","💓","💝"];
+
+    function spawnHearts(count = 22){
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+        const left = Math.random()*100;
+        const duration = 6 + Math.random()*8;
+        const delay = Math.random()*-10;
+        const size = 14 + Math.random()*18;
+        h.style.left = left + "vw";
+        h.style.animationDuration = duration + "s";
+        h.style.animationDelay = delay + "s";
+        h.style.fontSize = size + "px";
+        h.style.opacity = (0.35 + Math.random()*0.5).toFixed(2);
+        heartsLayer.appendChild(h);
+      }
+    }
+    spawnHearts();
+
+    // ====== TYPEWRITER MESSAGE ======
+    const msgText = document.getElementById("msgText");
+    let typingLock = false;
+
+    function typeMessage(text){
+      if(typingLock) return;
+      typingLock = true;
+
+      msgText.textContent = "";
+      msgText.classList.add("typing");
+
+      let i = 0;
+      const speed = 22;
+      const timer = setInterval(() => {
+        msgText.textContent += text.charAt(i);
+        i++;
+        if(i >= text.length){
+          clearInterval(timer);
+          msgText.classList.remove("typing");
+          typingLock = false;
+        }
+      }, speed);
+    }
+
+    // ====== YES GROWS ON NO CLICKS ======
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const overlay = document.getElementById("overlay");
+
+    let noCount = 0;
+    let yesScale = 1;
+
+    const escalationMessages = [
+      "Are you sure? Because my heart already chose you ❤️",
+      "Okay but imagine us on a cute Valentine date 🥺",
+      "Every NO just makes YES stronger 💪💖",
+      "I’m trying very hard not to fall even harder 😳",
+      "Plot twist: you were always going to say yes 😌",
+      "At this point… it’s destiny 💘",
+      "I can feel the YES coming 😈💕",
+      "Just tap YES and let me spoil you 🥰",
+      "I’m not leaving until I get my Valentine 😌💍"
+    ];
+
+    function updateYesScale(){
+      yesBtn.style.setProperty("--yes-scale", yesScale.toFixed(2));
+      yesBtn.classList.add("pulse");
+    }
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+
+      // Increase YES size, cap so it stays cute
+      yesScale = Math.min(1 + noCount * 0.15, 2.2);
+      updateYesScale();
+
+      const msg = escalationMessages[Math.min(noCount - 1, escalationMessages.length - 1)];
+      typeMessage(msg);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      overlay.classList.add("show");
+      burstConfetti();
+      typeMessage("YES confirmed ✅ I LOVE YOU 💖");
+    });
+
+    // ====== CONFETTI (canvas) ======
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimating = false;
+
+    function randomBetween(min, max){ return Math.random() * (max-min) + min; }
+
+    function resizeCanvas(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function makePiece(){
+      const colors = ["#ff4d88","#ff8fb3","#ffd1e3","#ffe7a8","#ffffff"];
+      return {
+        x: window.innerWidth/2,
+        y: window.innerHeight/3,
+        vx: randomBetween(-6, 6),
+        vy: randomBetween(-12, -4),
+        g: randomBetween(0.18, 0.28),
+        size: randomBetween(6, 10),
+        rot: randomBetween(0, Math.PI*2),
+        vr: randomBetween(-0.2, 0.2),
+        life: 0,
+        maxLife: Math.floor(randomBetween(80, 120)),
+        color: colors[Math.floor(Math.random()*colors.length)]
+      };
+    }
+
+    function burstConfetti(){
+      confettiPieces = [];
+      for(let i=0;i<220;i++) confettiPieces.push(makePiece());
+      if(!confettiAnimating){
+        confettiAnimating = true;
+        requestAnimationFrame(tickConfetti);
+      }
+    }
+
+    function tickConfetti(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      confettiPieces.forEach(p => {
+        p.life++;
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, 1 - p.life / p.maxLife);
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.7);
+        ctx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter(p => p.life < p.maxLife && p.y < canvas.height + 40);
+
+      if(confettiPieces.length > 0){
+        requestAnimationFrame(tickConfetti);
+      } else {
+        confettiAnimating = false;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+      }
+    }
+
+    // ====== START MESSAGE ======
+    setTimeout(() => typeMessage("Okay… just press YES 😳💘"), 650);
+  </script>
+</body>
+</html>
